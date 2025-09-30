@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Embedded Google Search</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+margin: 2rem;
+background: #f9f9f9;
+color: #333;
+}
+.search-container {
+max-width: 400px;
+margin: auto;
+}
+input[type="search"] {
+width: 100%;
+padding: 0.6rem 1rem;
+font-size: 1.1rem;
+border: 2px solid #ddd;
+border-radius: 5px 0 0 5px;
+outline: none;
+box-sizing: border-box;
+}
+button {
+padding: 0.65rem 1rem;
+font-size: 1.1rem;
+border: 2px solid #4285F4;
+background-color: #4285F4;
+color: white;
+border-radius: 0 5px 5px 0;
+cursor: pointer;
+transition: background-color 0.3s ease;
+}
+button:hover {
+background-color: #3367d6;
+}
+form {
+display: flex;
+}
+</style>
+</head>
+<body>
+<div class="search-container">
+<form id="searchForm">
+<input type="search" id="query" placeholder="Search the web with Google" required />
+<button type="submit">Search</button>
+</form>
+</div>
+
+<script>
+const form = document.getElementById('searchForm');
+form.addEventListener('submit', function(e) {
+e.preventDefault();
+const query = document.getElementById('query').value.trim();
+if (query) {
+const url = 'https://www.google.com/search?q=' + encodeURIComponent(query);
+window.open(url, '_blank');
+}
+});
+</script>
+</body>
+</html>
